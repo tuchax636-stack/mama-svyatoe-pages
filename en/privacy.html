@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy Policy — Mama Svyatoe CRM</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="./">Mama Svyatoe</a>
+    <a class="lang" href="../ru/privacy.html" hreflang="ru">Русский</a>
+  </div>
+  <nav class="wrap"><a href="privacy.html" aria-current="page">Privacy Policy</a> <a href="terms.html">Terms of Service</a> <a href="data-deletion.html">User Data Deletion</a></nav>
+</header>
+<main class="wrap">
+<h1>Privacy Policy</h1>
+<p class="meta">Version of 9 December 2026</p>
+<p class="lead">How we process personal data when you contact us, submit a request or book a service or class.</p>
+
+<h2 id="who">1. Who processes the data</h2>
+<p>The data controller is sole proprietor Vadim N. Kulagin (brand “Mama Svyatoe”), Kyrgyz Republic, Bishkek (“we”). Email for any data questions: <a href="mailto:msvatoe5@gmail.com">msvatoe5@gmail.com</a>. No separate data protection officer has been appointed; the controller handles requests personally.</p>
+
+<h2 id="scope">2. Scope</h2>
+<p>“Mama Svyatoe CRM” is our internal system for tracking enquiries. It is built only for the controller’s own business and works with three Instagram accounts owned by the controller: <a href="https://www.instagram.com/mamasvyatoe/">@mamasvyatoe</a>, @mamasvyatoe_ts and @tattooschool.kg. We do not sell the system, do not provide it to other companies and do not serve third-party accounts. Separately from the system, staff keep a client database manually in Google Sheets, including enquiries received outside Instagram.</p>
+
+<h2 id="now">3. Current state of the system</h2>
+<p>As of the date of this version:</p>
+<ul>
+  <li><b>Now — current operation of the webhook.</b> The live version of the Instagram (Meta) notification intake verifies that a notification is authentic and acknowledges it, but does not record message text, attachments, names or sender numbers: detailed execution logs in the n8n platform are disabled for it. The counter does not run in this version, so neither counters nor hashes are stored now;</li>
+  <li><b>In the future — operation of the counter (after publication; it is not published now).</b> The counter will only <b>count</b> notifications about new messages for each of the three accounts (how many incoming, how many repeated deliveries). For this it will keep a technical “hash” of the message number (see section 4) and the first 12 characters of the notification’s digital signature. We do not guarantee that we will receive notifications of message deletion (the “Unsend” function): their actual delivery has not been tested;</li>
+  <li>a limited trial read of conversation <b>metadata</b> of our accounts through the Instagram API was carried out (lists of conversations and a “awaiting reply” flag, without message text). Message text was not requested. The results of the trial read were seen by the controller and by the AI assistant used to configure the system in service responses; they were not entered into the client database;</li>
+  <li>the other functions described in section 5 are being developed and tested on artificial data and are not enabled in live operation.</li>
+</ul>
+<p>A person replies to you in Instagram. The system itself sends no automatic replies, makes no decisions about you and does not use AI to analyse your conversations. No third-party auto-reply services are connected to our accounts (for a previously used service see section 7).</p>
+
+<h2 id="data">4. Data processed</h2>
+<table>
+<tr><th>Where</th><th>What</th></tr>
+<tr><td>Intake system — after the counter is published (nothing is stored now)</td><td>Counters per account and day; time; a technical run code; 12 characters of the notification signature; a hash of the message number (one per message). Message content and sender data are not recorded.</td></tr>
+<tr><td>Client database (kept manually by staff)</td><td>Name, Instagram username or link, phone number, content of your enquiry or request, tattoo wishes, dates, the service or class you are interested in, bookings, payments, administrator notes.</td></tr>
+</table>
+<p><b>About the message-number hash.</b> It is the result of a one-way mathematical transformation of the number Meta assigns to a message. We do not call it anonymous: anyone who has the original number (for example Meta) can compute the same hash and match it to the message. We therefore treat it as a pseudonymised technical identifier and do not use it to identify you. The target retention period is 90 days, without a guarantee of automatic deletion. The hashes will be stored in a table on the n8n platform, that is, on the infrastructure of its provider (n8n GmbH), and we do not claim that they are inaccessible to third parties.</p>
+<p>We do not receive your Instagram password and cannot see your conversations with other people.</p>
+<p><b>Health information</b> (contraindications, illnesses) is not requested by the system. Please do not write about it in Direct unless necessary; discuss it in person with the artist. If such information is already in a conversation, write to us and we will remove it from our working data, subject to the limits in section 8.</p>
+
+<h2 id="planned">5. Prepared but not enabled</h2>
+<p><b>These functions do not process your data in live operation and will be enabled only after this policy is updated</b> (the new version is published here before they are enabled):</p>
+<ul>
+  <li>regular reading of the list of conversations of our accounts (without text) through the Instagram API to find enquiries awaiting a reply;</li>
+  <li>creating and updating client cards in our Google Sheets;</li>
+  <li>notifying staff in Telegram (who wrote, in which account, a link to the conversation; no conversation text);</li>
+  <li>AI suggestions for staff (no replies are sent to clients).</li>
+</ul>
+
+<h2 id="purpose">6. Purposes and legal bases</h2>
+<table>
+<tr><th>Purpose</th><th>Basis</th></tr>
+<tr><td>Know how many enquiries arrive and make sure none is lost in a technical failure</td><td>Our legitimate interests</td></tr>
+<tr><td>Handle enquiries and requests, consult, arrange bookings for services and classes, remind you of a booking, provide the service, keep in touch with you</td><td>Steps at your request before a contract and performance of a contract</td></tr>
+<tr><td>Avoid duplicate bookings, recognise returning clients, protect the system, resolve disputes</td><td>Our legitimate interests</td></tr>
+<tr><td>Accounting and tax records</td><td>Legal obligations</td></tr>
+<tr><td>Publishing photos of your tattoo, promotional messages</td><td>Only your separate consent, which you can withdraw at any time</td></tr>
+</table>
+<p>Sending a message is not in itself consent to processing that requires separate consent, nor acceptance of the Terms of Service.</p>
+
+<h2 id="sharing">7. Recipients and where data is processed</h2>
+<p>The controller has access to the system; the controller and administrators have access to the client database as needed for work. Data is also processed by:</p>
+<ul>
+  <li><b>Meta Platforms (Instagram; USA and other countries)</b> — the messaging platform, under its own rules;</li>
+  <li><b>n8n GmbH (Germany)</b> — the cloud platform the system runs on;</li>
+  <li><b>Google (USA and other countries)</b> — the client database (Google Sheets) and email;</li>
+  <li><b>Anthropic (USA)</b> — the AI assistant Claude, which the controller uses to configure and maintain the system; it is connected to the n8n workspace. Checks are run mainly on artificial data; real messages are not passed to the assistant except where a specific fault cannot be fixed otherwise and by a separate decision of the controller. The assistant saw the metadata of the trial read described in section 3;</li>
+  <li><b>OpenAI (USA)</b> — the AI assistant ChatGPT, used previously. Specifically the ChatGPT Business subscription has been cancelled and the MCP connection of ChatGPT to the n8n workspace has been revoked (removed). The controller continues to use a personal ChatGPT Plus subscription separately from the system; it is not connected to n8n. Data that may have been passed to OpenAI earlier is kept under OpenAI’s rules;</li>
+  <li><b>ChatPlace</b> — a third-party auto-reply service for Instagram used previously, not part of the system. The paid subscription has been cancelled and the controller has revoked its permissions on all three accounts. Data the service received while in use is kept by it under its own rules;</li>
+  <li><b>Telegram</b> — only after the function in section 5 is enabled (staff receive notifications without conversation text);</li>
+  <li><b>GitHub (USA)</b> — hosts these pages.</li>
+</ul>
+<p><b>Cross-border transfer.</b> The services listed process data outside the Kyrgyz Republic, and the transfer happens technically by the very design of these services. We do not claim, and have not confirmed, that the countries where they are hosted are on a list of states with adequate personal data protection; the legal assessment of the conditions for such a transfer under the law of the Kyrgyz Republic is being carried out.</p>
+<p>Data is disclosed to public authorities only where the law requires it. We do not sell data.</p>
+
+<h2 id="retention">8. Retention and limits on deletion</h2>
+<p>The periods below are our internal targets, not a guarantee of automatic deletion and not a statement of periods set by law (these are being clarified). <b>Automatic clean-up is not currently running</b>: a person deletes records during checks, so actual deletion may be delayed. If the purpose is achieved or lapses earlier, we aim to delete earlier.</p>
+<table>
+<tr><th>What</th><th>Period and procedure</th></tr>
+<tr><td>Counters and hashes in the intake system (after the counter is published)</td><td>Target period: 90 days, without a guarantee of automatic deletion</td></tr>
+<tr><td>Client database: people who enquired but did not book</td><td>No longer than 12 months after the last enquiry and only while the purpose remains — to reply and return to your request. Reviewed at least quarterly</td></tr>
+<tr><td>Client database: people who received services — contact, dates, services, payments</td><td>Target: 3 years after the last service, so that a possible claim can be handled. The period is being clarified; data not needed for that is deleted sooner</td></tr>
+<tr><td>Accounting and tax documents</td><td>Periods set by tax law</td></tr>
+<tr><td>n8n execution logs (for other functions of the system)</td><td>Up to 7 days, deleted by the platform</td></tr>
+<tr><td>Log of completed deletions (without names or contacts)</td><td>3 years</td></tr>
+</table>
+<p><b>What we do not guarantee.</b> Earlier values may remain in the version history and comments of Google Sheets and in backups and service logs of providers (Google, n8n, Meta) for the periods those providers set. We do not guarantee complete deletion from these places and do not use such copies in our work.</p>
+
+<h2 id="rights">9. Your rights</h2>
+<ul>
+  <li>to learn whether we process your data and obtain information about it;</li>
+  <li>to correct inaccurate data;</li>
+  <li>to request deletion;</li>
+  <li>to restrict processing or object to it;</li>
+  <li>to withdraw consent as easily as it was given;</li>
+  <li>to complain to the State Agency for Personal Data Protection (<a href="https://dpa.gov.kg">dpa.gov.kg</a>) or to a court.</li>
+</ul>
+<p>Write to <a href="mailto:msvatoe5@gmail.com">msvatoe5@gmail.com</a> or in Direct to <a href="https://www.instagram.com/mamasvyatoe/">@mamasvyatoe</a>. We reply as a rule within 7 working days. The deletion procedure and its limits are on the <a href="data-deletion.html">User Data Deletion</a> page.</p>
+
+<h2 id="children">10. Children</h2>
+<p>If you are under 14, please do not write to us yourself: a parent or other legal representative should do so.</p>
+
+<h2 id="security">11. Security</h2>
+<p>We limit the number of people with access, use secure connections, verify the authenticity of Instagram notifications and keep access keys in the protected storage of the services.</p>
+
+<h2 id="site">12. This site and changes to the policy</h2>
+<p>These pages are hosted on GitHub Pages. We use no cookies or analytics on them; GitHub may process technical visit data (for example an IP address) under its own rules. A new version is published here with its date. We announce new services and new kinds of processing here before they begin.</p>
+</main>
+<footer class="wrap">Documents of the “Mama Svyatoe CRM” app of “Mama Svyatoe”, Bishkek.</footer>
+</body>
+</html>
