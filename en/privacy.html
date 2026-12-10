@@ -16,7 +16,7 @@
 </header>
 <main class="wrap">
 <h1>Privacy Policy</h1>
-<p class="meta">Version of 9 December 2026</p>
+<p class="meta">Version of 10 December 2026</p>
 <p class="lead">How we process personal data when you contact us, submit a request or book a service or class.</p>
 
 <h2 id="who">1. Who processes the data</h2>
@@ -30,7 +30,8 @@
 <ul>
   <li><b>Notification intake.</b> The Instagram (Meta) webhook verifies that a notification is authentic and acknowledges it. It does not record message text, attachments, names or sender numbers: detailed execution logs in the n8n platform are disabled for it;</li>
   <li><b>Notification counter.</b> It may be switched on or off. When switched on it only <b>counts</b> notifications about new messages for each of the three accounts (how many incoming, how many repeated deliveries), and then a technical “hash” of the message number (see section 4) and the first 12 characters of the notification’s digital signature are kept. While the counter is not switched on and after it is switched off, no new counters or hashes are created. Notifications may not be connected to all accounts at the same time. We do not guarantee that we will receive notifications of message deletion (the “Unsend” function): their actual delivery has not been tested;</li>
-  <li>a limited trial read of conversation <b>metadata</b> of our accounts through the Instagram API was carried out (lists of conversations and a “awaiting reply” flag, without message text). Message text was not requested. The results of the trial read were seen by the controller and by the AI assistant used to configure the system in service responses; they were not entered into the client database;</li>
+  <li><b>Checking for enquiries awaiting a reply — the @mamasvyatoe account only.</b> A trial read was carried out on 10 December 2026, and regular checks are planned after publication of this version and separate confirmation of readiness (every 30 minutes from 9:00 to 21:00 Bishkek time). Through the Instagram API the system reads the list of conversations of @mamasvyatoe and takes from it only the numeric identifier that Instagram assigns to the other person for our account, the time of the last message and the time the conversation was updated, to see whose message was last. Message text, attachments, names, usernames and photos are not requested or stored; if Instagram returns extra fields, the system discards them before anything is written. If the last message is yours and stays unanswered for more than 1 hour, a service task “reply” is created; it is closed when we reply or you write again. The @mamasvyatoe_ts and @tattooschool.kg accounts are not checked this way yet;</li>
+  <li><b>Staff notifications in Telegram</b> (switched on together with the check or later): counts only — how many conversations in which of our accounts have been waiting for more than 1 hour or more than a day. Notifications contain no names, identifiers, text or links to a specific conversation;</li>
   <li>the other functions described in section 5 are being developed and tested on artificial data and are not enabled in live operation.</li>
 </ul>
 <p>A person replies to you in Instagram. The system itself sends no automatic replies, makes no decisions about you and does not use AI to analyse your conversations. No third-party auto-reply services are connected to our accounts (for a previously used service see section 7).</p>
@@ -39,6 +40,7 @@
 <table>
 <tr><th>Where</th><th>What</th></tr>
 <tr><td>Intake system (when the counter is switched on)</td><td>Counters per account and day; time; a technical run code; 12 characters of the notification signature; a hash of the message number (one per message). Message content and sender data are not recorded.</td></tr>
+<tr><td>Service “awaiting reply” tasks (@mamasvyatoe only)</td><td>Account; the numeric identifier Instagram assigns to the other person for our account; time of the last message and reply deadline; task status (open/closed) and reminder level; anti-duplicate service keys. No message text, names or contacts are stored. Records are kept in tables on the n8n platform. The identifier is not a name or phone number, but it can be used to find the conversation in our Instagram, so we treat it as personal data.</td></tr>
 <tr><td>Client database (kept manually by staff)</td><td>Name, Instagram username or link, phone number, content of your enquiry or request, tattoo wishes, dates, the service or class you are interested in, bookings, payments, administrator notes.</td></tr>
 </table>
 <p><b>About the message-number hash.</b> It is the result of a one-way mathematical transformation of the number Meta assigns to a message. We do not call it anonymous: anyone who has the original number (for example Meta) can compute the same hash and match it to the message. We therefore treat it as a pseudonymised technical identifier and do not use it to identify you. The target retention period is 90 days, without a guarantee of automatic deletion. When the counter is switched on, the hashes are stored in a table on the n8n platform, that is, on the infrastructure of its provider (n8n GmbH), and we do not claim that they are inaccessible to third parties.</p>
@@ -48,16 +50,15 @@
 <h2 id="planned">5. Prepared but not enabled</h2>
 <p><b>These functions do not process your data in live operation and will be enabled only after this policy is updated</b> (the new version is published here before they are enabled):</p>
 <ul>
-  <li>regular reading of the list of conversations of our accounts (without text) through the Instagram API to find enquiries awaiting a reply;</li>
+  <li>the same check for enquiries awaiting a reply for @mamasvyatoe_ts and @tattooschool.kg;</li>
   <li>creating and updating client cards in our Google Sheets;</li>
-  <li>notifying staff in Telegram (who wrote, in which account, a link to the conversation; no conversation text);</li>
   <li>AI suggestions for staff (no replies are sent to clients).</li>
 </ul>
 
 <h2 id="purpose">6. Purposes and legal bases</h2>
 <table>
 <tr><th>Purpose</th><th>Basis</th></tr>
-<tr><td>Know how many enquiries arrive and make sure none is lost in a technical failure</td><td>Our legitimate interests</td></tr>
+<tr><td>Know how many enquiries arrive, notice enquiries awaiting a reply in time and make sure none is lost in a technical failure</td><td>Our legitimate interests</td></tr>
 <tr><td>Handle enquiries and requests, consult, arrange bookings for services and classes, remind you of a booking, provide the service, keep in touch with you</td><td>Steps at your request before a contract and performance of a contract</td></tr>
 <tr><td>Avoid duplicate bookings, recognise returning clients, protect the system, resolve disputes</td><td>Our legitimate interests</td></tr>
 <tr><td>Accounting and tax records</td><td>Legal obligations</td></tr>
@@ -71,10 +72,10 @@
   <li><b>Meta Platforms (Instagram; USA and other countries)</b> — the messaging platform, under its own rules;</li>
   <li><b>n8n GmbH (Germany)</b> — the cloud platform the system runs on;</li>
   <li><b>Google (USA and other countries)</b> — the client database (Google Sheets) and email;</li>
-  <li><b>Anthropic (USA)</b> — the AI assistant Claude, which the controller uses to configure and maintain the system; it is connected to the n8n workspace. Checks are run mainly on artificial data; real messages are not passed to the assistant except where a specific fault cannot be fixed otherwise and by a separate decision of the controller. The assistant saw the metadata of the trial read described in section 3;</li>
+  <li><b>Anthropic (USA)</b> — the AI assistant Claude, which the controller uses to configure and maintain the system; it is connected to the n8n workspace. Checks are run mainly on artificial data; real messages are not passed to the assistant except where a specific fault cannot be fixed otherwise and by a separate decision of the controller. While setting up the unanswered-enquiry check the assistant saw the trial-read metadata and service tasks (numeric identifiers and message times, without text or names);</li>
   <li><b>OpenAI (USA)</b> — the AI assistant ChatGPT, used previously. Specifically the ChatGPT Business subscription has been cancelled and the MCP connection of ChatGPT to the n8n workspace has been revoked (removed). The controller continues to use a personal ChatGPT Plus subscription separately from the system; it is not connected to n8n. Data that may have been passed to OpenAI earlier is kept under OpenAI’s rules;</li>
   <li><b>ChatPlace</b> — a third-party auto-reply service for Instagram used previously, not part of the system. The paid subscription has been cancelled and the controller has revoked its permissions on all three accounts. Data the service received while in use is kept by it under its own rules;</li>
-  <li><b>Telegram</b> — only after the function in section 5 is enabled (staff receive notifications without conversation text);</li>
+  <li><b>Telegram</b> — delivers staff notifications once they are switched on (counts only, no data about you);</li>
   <li><b>GitHub (USA)</b> — hosts these pages.</li>
 </ul>
 <p><b>Cross-border transfer.</b> The services listed process data outside the Kyrgyz Republic, and the transfer happens technically by the very design of these services. We do not claim, and have not confirmed, that the countries where they are hosted are on a list of states with adequate personal data protection; the legal assessment of the conditions for such a transfer under the law of the Kyrgyz Republic is being carried out.</p>
@@ -85,6 +86,8 @@
 <table>
 <tr><th>What</th><th>Period and procedure</th></tr>
 <tr><td>Counters and hashes in the intake system (when the counter is switched on)</td><td>Target period: 90 days, without a guarantee of automatic deletion</td></tr>
+<tr><td>Service “awaiting reply” tasks and anti-duplicate keys (@mamasvyatoe only)</td><td>Target: up to 30 days after the task is closed. Automatic clean-up is not set up yet: a person deletes the records, so deletion may be delayed</td></tr>
+<tr><td>Check summaries (counts only, no identifiers)</td><td>Target period: 90 days</td></tr>
 <tr><td>Client database: people who enquired but did not book</td><td>No longer than 12 months after the last enquiry and only while the purpose remains — to reply and return to your request. Reviewed at least quarterly</td></tr>
 <tr><td>Client database: people who received services — contact, dates, services, payments</td><td>Target: 3 years after the last service, so that a possible claim can be handled. The period is being clarified; data not needed for that is deleted sooner</td></tr>
 <tr><td>Accounting and tax documents</td><td>Periods set by tax law</td></tr>
